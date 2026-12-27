@@ -23,7 +23,7 @@ jobs:
             cache-dependency-path: ${{ env.FRONTEND_DIR }}/package-lock.json
 
         - name: Install npm packages
-          run: npm --prefix ${{ env.FRONTEND_DIR }} ci
+          run: npm --prefix ${{ env.FRONTEND_DIR }} ci --legacy-peer-deps
 
         - name: Lint Frontend code
           run: npm run lint
