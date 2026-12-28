@@ -1,8 +1,6 @@
 name: demo_matrix
 on:
-  push:
-    branches:
-        - advanced
+  workflow_dispatch:
 jobs:
     frontend:
         runs-on: ubuntu-latest
