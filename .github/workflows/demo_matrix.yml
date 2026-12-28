@@ -1,0 +1,33 @@
+name: demo_matrix
+on:
+  push:
+    branches:
+        - advanced
+jobs:
+    frontend:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                node-version: [26, 24, 22]
+        steps:
+        - name: Checkout Frontend code
+          uses: actions/checkout@v7
+        - name: Setup Node.js
+          uses: actions/setup-node@v6
+          with:
+            node-version: ${{ matrix.node-version }}
+            cache: 'npm'
+            cache-dependency-path: frontend/package-lock.json
+
+        - name: Install npm packages
+          working-directory: frontend
+          run: npm ci --legacy-peer-deps
+
+        - name: Lint Frontend code
+          working-directory: frontend
+          run: npm run lint
+
+        - name: Test Frontend code
+          working-directory: frontend
+          run: npm run test
