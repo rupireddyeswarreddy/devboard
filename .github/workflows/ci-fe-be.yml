@@ -1,5 +1,6 @@
 # Goal is Checkout, lint, test, build and deploy the FE and 
 # BE code to the respective environments.
+# No matrix strategy invovled here, as we are only testing on a single version of Node.js and Go.
 
 
 name: CI-FE-BE
