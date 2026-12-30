@@ -1,0 +1,11 @@
+# Goal: Run the end-to-end DevSecOps CI frontend/backend pipeline and maintain code-quality, security, and code coverage.
+
+name: DevsecOps
+
+on:
+    push:
+        branches: [advanced]
+           
+jobs:
+    code-quality1:
+        uses: ./.github/workflows/code-quality1.yml
