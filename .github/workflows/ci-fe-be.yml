@@ -5,9 +5,10 @@
 
 name: CI-FE-BE
 on:
-  push:
-    branches:
-        - advanced
+  #push:
+  #  branches:
+  #      - advanced
+  workflow_dispatch:
 jobs:
     frontend:
         runs-on: ubuntu-latest
