@@ -1,4 +1,6 @@
 # Goal: Build the image from frontend code and push it to dockerhub
+# adding another comment
+
 name: CI
 on: 
   push:
