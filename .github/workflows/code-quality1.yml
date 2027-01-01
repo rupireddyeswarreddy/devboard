@@ -1,5 +1,4 @@
-#GOAL - I have to do SAST for my code
-
+#GOAL - I have to do SAST for my code and run without any errors.
 name: code-quality
 
 on:
