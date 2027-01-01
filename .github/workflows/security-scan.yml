@@ -1,0 +1,22 @@
+# GOAL - make sure that no secrets are exposed in the codebase and run without any errors.
+
+name: secret-scan
+on:
+    workflow_call:
+
+jobs:
+    scan-secrets:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+              with:
+                fetch-depth: 0
+
+            - name: Git leaks scanner
+              uses: gitleaks/gitleaks-action@v3
+              env:
+                GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+
+        
