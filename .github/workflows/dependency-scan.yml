@@ -1,0 +1,41 @@
+# GOAL - It is used to scan the dependencies of the project and check for any vulnerabilities in them.
+
+name: Dependency Scan
+on:
+    workflow_call:
+
+jobs:
+    dependency-scan:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+
+            - name: Setup node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: '20'
+                cache: 'npm'
+                cache-dependency-path: frontend/package-lock.json
+
+            - name: Install npm packages
+              working-directory: frontend
+              run: npm ci --legacy-peer-deps
+
+            - name: dependency check for Frontend
+              working-directory: frontend
+              run: npm audit --audit-level=high
+
+            - name: Setup Go
+              uses: actions/setup-go@v6
+              with:
+                go-version-file: backend/go.mod
+                cache-dependency-path: backend/go.sum
+
+            - name: Install go Govulncheck tool
+              run: go install golang.org/x/vuln/cmd/govulncheck@latest
+
+
+            - name: Govulncheck for Backend
+              working-directory: backend
+              run: govulncheck ./...

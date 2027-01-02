@@ -15,3 +15,6 @@ jobs:
     # security-scan
     security-scan:
         uses: ./.github/workflows/security-scan.yml
+    # dependency-scan
+    dependency-scan:
+        uses: ./.github/workflows/dependency-scan.yml
